@@ -50,7 +50,7 @@ def covert_to_millisecond(timeout: TimeUnit, ignore_error: bool = False) -> int:
 
 def get_latest_logcat_timestamp(ad: android_device.AndroidDevice) -> str:
   """Gets the latest timestamp from logcat."""
-  logcat = ad.adb.logcat(['-d'])
+  logcat = ad.adb.logcat(['-d'], timeout=30)
   last_line = logcat.splitlines()[-1]
   return re.findall(REGEX_LOGCAT_TIMESTAMP.encode(), last_line)[-1].decode()
 
@@ -74,7 +74,7 @@ def is_uiautomator_service_registered(
     start_time: A timestamp that conforms to the REGEX_LOGCAT_TIMESTAMP format
       will only check the log after this time point.
   """
-  logcat = ad.adb.logcat(['-d', '-s', 'AndroidRuntime:E'])
+  logcat = ad.adb.logcat(['-d', '-s', 'AndroidRuntime:E'], timeout=30)
   runtime_errors = re.findall(
       REGEX_UIA_SERVICE_ALREADY_REGISTERED.encode(), logcat
   )
